@@ -34,13 +34,26 @@ consent mode saying no to analytics and ad cookies, and **Visitors' consent** de
 - **Ask where it's required** (the default): visitors in the EU and the rest of the European Economic Area, the UK and
   Switzerland see the cookie banner; everyone else gets analytics and ads without being asked. Anyone whose country
   can't be told is asked too.
+- **Google's consent message, where it's required**: the same visitors are asked by Google's message instead of the
+  banner, so nobody is asked twice. See below.
 - **Ask every visitor**: everyone sees the banner.
 - **Don't ask**: nobody does. Only allowed where consent isn't required.
 
 A choice is kept in the visitor's browser for a year; **Cookie choices** in the footer opens the banner again. Until a
-visitor allows them, Google is told not to use cookies for analytics or personalized ads. For ads in the EEA, UK and
-Switzerland, Google also asks publishers for a consent message from a Google-certified provider; AdSense's own
-*Privacy & messaging* can show one.
+visitor allows them, Google is told not to use cookies for analytics or personalized ads.
+
+### Google's consent message
+
+For personalized ads in the EEA, UK and Switzerland, Google requires a consent message from a certified provider. The
+cookie banner isn't one; AdSense's own message is:
+
+1. In AdSense, *Privacy & messaging*, *European regulations*, create a message for the site and publish it.
+2. In its settings, turn on consent mode for advertising, and for analytics if the site uses Google Analytics.
+3. On Site Settings, set **Visitors' consent** to **Google's consent message, where it's required**.
+
+**Cookie choices** in the footer then opens Google's message for the visitors it asks. If Google says a visitor isn't in
+one of those countries, analytics and ads are allowed as for everyone else. The message comes with the ad, so without an
+AdSense publisher ID and ad unit the cookie banner is used.
 
 **The visitor's country** is looked up on the server (`lib/visitor_country.inc.php`), in a copy of DB-IP's free country
 database (IP to Country Lite, [CC BY 4.0](https://db-ip.com), credited in the footer while it's in use); nothing about the

@@ -33,6 +33,9 @@ check "...and one whose country can't be told is (a private address)" sm_asked "
 check "...as is one who already chose, without a lookup (the browser has the choice)" sm_asked "$(sm_page -H "Cookie: $tzc; vi_cookie_consent=%7B%7D")"
 sm_set 'array("analytics_consent" => "ask")'
 check "asking every visitor asks one from the US" sm_asked "$(sm_page -H 'CF-IPCountry: US')"
+sm_set 'array("analytics_consent" => "google")'
+check "with Google's message, one from Germany is left to it" sh -c 'echo "$0" | grep -q "WIFIDB_CONSENT = { ask: true, google: true }" && echo "$0" | grep -q "wait_for_update"' "$(sm_page -H 'CF-IPCountry: DE')"
+check "...and one from the US isn't asked" sh -c 'echo "$0" | grep -q "WIFIDB_CONSENT = { ask: false }"' "$(sm_page -H 'CF-IPCountry: US')"
 sm_set 'array("analytics_consent" => "off")'
 check "not asking doesn't ask one from Germany" sh -c '! echo "$0" | grep -q "ask: true"' "$(sm_page -H 'CF-IPCountry: DE')"
 sm_set 'array("analytics_id" => "", "adsense_client" => "", "adsense_slot" => "", "adsense_slot_menu" => "", "analytics_consent" => "region")'

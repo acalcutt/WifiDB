@@ -5,6 +5,7 @@ asked: Site Settings' "Visitors' consent", worked out on the server (lib/cookie_
 when it's "where it's required"). A visitor who isn't asked gets analytics and ads as usual; one who is sees the banner,
 and nothing uses cookies for analytics or personalized ads until they allow it. A choice is kept in this browser for a
 year (vi_cookie_consent), and "Cookie choices" in the footer opens the banner again to change it.
+With window.WIFIDB_CONSENT.google, Google's consent message (AdSense, Privacy & messaging) asks instead of the banner.
 */
 (function () {
     'use strict';
@@ -94,14 +95,40 @@ year (vi_cookie_consent), and "Cookie choices" in the footer opens the banner ag
 
     // A choice made before, or for a visitor who isn't asked everything allowed, applies now, before Google's tags run.
     var chosen = readConsent();
-    if (chosen) { applyConsentState(chosen); }
+    var google = !!settings.google;
+    if (google) { watchGoogle(); }
+    else if (chosen) { applyConsentState(chosen); }
     else if (!settings.ask) { applyConsentState(every('granted')); }
 
-    // "Cookie choices" in the footer
+    // Google's message says whether the visitor is under the European rules; one who isn't is never asked by it.
+    function watchGoogle() {
+        window.googlefc = window.googlefc || {};
+        window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
+        window.googlefc.callbackQueue.push({
+            CONSENT_API_READY: function () {
+                if (typeof window.__tcfapi !== 'function') { return; }
+                window.__tcfapi('addEventListener', 0, function (data, success) {
+                    if (!google || !success || !data || data.gdprApplies !== false) { return; }
+                    google = false;
+                    settings.ask = false;
+                    applyConsentState(chosen || every('granted'));
+                });
+            }
+        });
+    }
+
+    // "Cookie choices" in the footer. True lets the link open the cookie policy, when Google's message can't be shown.
     window.WifiDBCookieChoices = function () {
+        if (google) {
+            var fc = window.googlefc;
+            if (!fc || typeof fc.showRevocationMessage !== 'function') { return true; }
+            fc.callbackQueue.push({ CONSENT_API_READY: function () { fc.showRevocationMessage(); } });
+            return false;
+        }
         showBanner(readConsent() || every(settings.ask ? 'denied' : 'granted'));
+        return false;
     };
 
-    function maybeShow() { if (!chosen && settings.ask) { showBanner(every('denied')); } }
+    function maybeShow() { if (!google && !chosen && settings.ask) { showBanner(every('denied')); } }
     if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', maybeShow); } else { maybeShow(); }
 })();

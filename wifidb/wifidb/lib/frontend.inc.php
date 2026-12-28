@@ -191,22 +191,25 @@ class frontend extends dbcore
 		$slot = $client !== '' ? $settings->Get('adsense_slot') : '';
 		$tracking = ($analytics !== '' || $client !== '');
 		$ask = false;
+		$google = false;
 		$credit = false;
 		if($tracking)
 		{
 			require_once dirname(__FILE__).'/cookie_consent.inc.php';
 			require_once dirname(__FILE__).'/visitor_country.inc.php';
-			$mode = CookieConsent::Mode($settings->Get('analytics_consent'));
+			$mode = CookieConsent::ModeWithAds($settings->Get('analytics_consent'), $slot !== '');
 			$country = null;
-			if($mode === 'region')
+			if($mode === 'region' || $mode === 'google')
 			{
 				$credit = is_string($geoipDb) && $geoipDb !== '' && is_file($geoipDb);   # DB-IP's licence asks for a link
-				if(!isset($_COOKIE[CookieConsent::COOKIE])) { $country = $this->VisitorCountry($geoipDb); }
+				if($mode === 'google' || !isset($_COOKIE[CookieConsent::COOKIE])) { $country = $this->VisitorCountry($geoipDb); }
 			}
 			$ask = CookieConsent::Ask($mode, $country);
+			$google = ($ask && $mode === 'google');
 		}
 		$this->smarty->assign('wifidb_tracking', $tracking);
 		$this->smarty->assign('wifidb_consent_ask', $ask);
+		$this->smarty->assign('wifidb_consent_google', $google);
 		$this->smarty->assign('wifidb_analytics_id', $analytics);
 		$this->smarty->assign('wifidb_adsense_client', $slot !== '' ? $client : '');
 		$this->smarty->assign('wifidb_adsense_slot', $slot);

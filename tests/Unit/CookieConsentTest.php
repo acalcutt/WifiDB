@@ -26,6 +26,16 @@ final class CookieConsentTest extends TestCase
         $this->assertSame('ask', CookieConsent::Mode(''));
     }
 
+    public function testGooglesMessageAsksTheSameVisitorsAndNeedsAnAd(): void
+    {
+        $this->assertTrue(CookieConsent::Ask('google', 'DE'));
+        $this->assertTrue(CookieConsent::Ask('google', null));
+        $this->assertFalse(CookieConsent::Ask('google', 'US'));
+        $this->assertSame('google', CookieConsent::ModeWithAds('google', true));
+        $this->assertSame('region', CookieConsent::ModeWithAds('google', false), 'no ad, no message: the banner asks');
+        $this->assertSame('off', CookieConsent::ModeWithAds('off', false));
+    }
+
     public function testACdnsCountryIsTaken(): void
     {
         $this->assertSame('DE', VisitorCountry::Lookup(['HTTP_CF_IPCOUNTRY' => 'de', 'REMOTE_ADDR' => '203.0.113.9'], ''));

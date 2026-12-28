@@ -2,7 +2,7 @@
 				<div class="inside_text_center">
 				WifiDB {$wifidb_version_label|default:""} | © 2008–2026 TechIdiots LLC. All rights reserved.<br/>
 				<a href="{$wifidb_host_url}">About</a> | <a href="{$wifidb_host_url}contact.php">Contact</a> | <a href="{$wifidb_host_url}privacy.php">Privacy Policy</a> | <a href="{$wifidb_host_url}terms.php">Terms of Use</a> | <a href="{$wifidb_host_url}cookies.php">Cookie Policy</a>
-				{if $wifidb_tracking|default:false} | <a href="{$wifidb_host_url}cookies.php" onclick="if (window.WifiDBCookieChoices) {ldelim} WifiDBCookieChoices(); return false; {rdelim}">Cookie choices</a>{/if}
+				{if $wifidb_tracking|default:false} | <a href="{$wifidb_host_url}cookies.php" onclick="if (window.WifiDBCookieChoices) {ldelim} return WifiDBCookieChoices(); {rdelim}">Cookie choices</a>{/if}
 				{if $wifidb_geoip_credit|default:false}<br/><small><a href="https://db-ip.com">IP Geolocation by DB-IP</a></small>{/if}
 				<br/>
 				{if $wifidb_adsense_slot|default:''}

@@ -7,8 +7,8 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){ldelim}dataLayer.push(arguments);{rdelim}
-  gtag('consent', 'default', {ldelim} 'ad_storage': 'denied', 'analytics_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied' {rdelim});
-  window.WIFIDB_CONSENT = {ldelim} ask: {if $wifidb_consent_ask}true{else}false{/if} {rdelim};
+  gtag('consent', 'default', {ldelim} 'ad_storage': 'denied', 'analytics_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied'{if $wifidb_consent_google|default:false}, 'wait_for_update': 500{/if} {rdelim});
+  window.WIFIDB_CONSENT = {ldelim} ask: {if $wifidb_consent_ask}true{else}false{/if}{if $wifidb_consent_google|default:false}, google: true{/if} {rdelim};
 </script>
 <script src="{$wifidb_host_url}lib/js/cookie-consent.js"></script>
 {/if}

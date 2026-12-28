@@ -84,8 +84,8 @@ class SiteSettings
 			"The most detailed zoom of the elevation tiles the contour lines read (closer in, they're drawn from that one): 0 to 22. Higher draws finer lines but downloads more. Empty: the TileJSON's maxzoom, or 11 for a tile address.",
 			''),
 		'analytics_consent' => array('choice', "Visitors' consent to analytics and ad cookies",
-			"Ask where it's required: only visitors in the EU and the rest of the European Economic Area, the UK and Switzerland see the cookie banner (by the country of their address, looked up on this server; anyone whose country can't be told is asked too); everyone else isn't asked. Ask every visitor: everyone sees the banner. Don't ask: nobody does, which is only allowed where consent isn't required. Until a visitor allows them, Google is told not to use cookies for analytics or personalized ads.",
-			'region', array('region' => "Ask where it's required", 'ask' => 'Ask every visitor', 'off' => "Don't ask")),
+			"Ask where it's required: only visitors in the EU and the rest of the European Economic Area, the UK and Switzerland see the cookie banner (by the country of their address, looked up on this server; anyone whose country can't be told is asked too); everyone else isn't asked. Google's consent message: the same visitors are asked by the message you publish in AdSense (Privacy & messaging, European regulations) instead of the banner; publish it before choosing this, and it needs the AdSense ad unit above. Ask every visitor: everyone sees the banner. Don't ask: nobody does, which is only allowed where consent isn't required. Until a visitor allows them, Google is told not to use cookies for analytics or personalized ads.",
+			'region', array('region' => "Ask where it's required", 'google' => "Google's consent message, where it's required", 'ask' => 'Ask every visitor', 'off' => "Don't ask")),
 	);
 
 	/**

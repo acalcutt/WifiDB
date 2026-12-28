@@ -106,7 +106,7 @@ final class SiteSettingsTest extends TestCase
         $this->assertSame('ask', (new SiteSettings($fresh, ['analytics_consent' => 'ask']))->Get('analytics_consent'));
         $this->assertSame('region', (new SiteSettings($fresh, ['analytics_consent' => 'bogus']))->Get('analytics_consent'), 'not an option: the default');
         $options = array_column($s->Describe(), null, 'name')['analytics_consent']['options'];
-        $this->assertSame(['region', 'ask', 'off'], array_keys($options));
+        $this->assertSame(['region', 'google', 'ask', 'off'], array_keys($options));
     }
 
     public function testIdsAreTakenOutOfWhatGoogleGives(): void
